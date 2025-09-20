@@ -1,0 +1,121 @@
+#EJERCICIO 1 
+
+Computadoras_compradas = float (input ("Número de computadoras compradas: "))
+if Computadoras_compradas >0:
+    if Computadoras_compradas < 5:
+        Descuento = 10/100
+    else: 
+        if Computadoras_compradas < 10:
+            Descuento = 20/100
+        else: 
+            if Computadoras_compradas >=10:
+                Descuento = 40/100
+                
+Total_bruto= Computadoras_compradas*11000
+Descuento_neto= Total_bruto*Descuento
+Neto_pagar=Total_bruto-Descuento_neto
+
+print(f"Total sin descuento: $", Total_bruto)
+print(f"El descuento es de: $", Descuento_neto)
+print(f"El total a paga es de: $",Neto_pagar)
+
+
+#EJERCICIO 2
+Llantas_Ponchadas=float(input("Bienvenido:número de llantas compradas:"))
+
+if Llantas_Ponchadas<5:
+        Precio=Llantas_Ponchadas*300
+        print (f"el valor de su compra es ${Precio}")
+        print("valor unitario 300")
+elif Llantas_Ponchadas <=10:
+     Precio=Llantas_Ponchadas*250
+     print (f"el valor de su compra es ${Precio}")
+     print("valor unitario 250")
+elif Llantas_Ponchadas  > 10:
+    Precio= Llantas_Ponchadas*200
+    print (f"el valor de su compra es ${Precio}")
+    print("valor unitario 200")
+
+#EJERCICIO 3
+print ("Bienvenido al juego de preguntas, Responda SI o NO. Comencemos: ")
+Pregunta_1= input ("¿Colón descubrió América':")
+
+if Pregunta_1 == "SI":
+    print ("correcto, continuemos")
+    pregunta_2= input("¿La independencia de México fue en el año 1810?:")
+    if pregunta_2 == "SI":
+        print ("correcto, continuemos")
+        Pregunta_3= input("¿The Doors fue un grupo de rock Americano?") 
+        if Pregunta_3 == "SI":
+            print ("correcto, ¡GANASTE!")
+        else: print ("termino el , ¡perdite intentalo otra vez!")
+    else: print("termino el juego, ¡perdite intentalo otra vez!")
+else: print("termino el juego, ¡perdite intentalo otra vez!")
+
+
+#Ejercicio 4
+Valor_de_su_estereo = float (input ("Valor del estereo: $"))
+Marca_del_estereo = input ("Marca de su estereo: ")
+IVA = Valor_de_su_estereo *19 /100
+Valor_sin_IVA= Valor_de_su_estereo - IVA
+
+if Valor_de_su_estereo >2000:
+    Descuento1=  Valor_sin_IVA * 10 /100 
+    if Marca_del_estereo == "NORSY":
+        Descuento2 = Valor_sin_IVA * 5/100
+        print(f"precio final: $", {Valor_sin_IVA-Descuento1-Descuento2})
+    else: print (f"precio final: $", {Valor_sin_IVA-Descuento1})
+else: print ("No tiene descuento")
+
+#EJERCICIO 5
+Cliente = input ("Escriba su nombre y apellido")
+Numero_dias_alquiler= float (input ("Ingrese el número de dias que alquilo el vehiculo:"))
+Marca_del_vehiculo = input ("Ingrese la marca del vehiculo en mayuscula sostenida: ")
+Seguro = input ("quiere adquirie el seguro todo riesgo, incrementa el 5%, Digite SI o NO: ")
+
+if Marca_del_vehiculo == "BMW":
+    Precio_por_día= 650000
+    Precio_alquiler = Precio_por_día * Numero_dias_alquiler
+    print ("El precio total del alquiler es:", Precio_alquiler)
+else:
+    if Marca_del_vehiculo == "MEGANE":
+        Precio_por_día= 120000
+        Precio_alquiler = Precio_por_día * Numero_dias_alquiler
+        print ("El precio total del alquiler es:", Precio_alquiler)
+    else:
+        if Marca_del_vehiculo == "MERCEDES":
+            Precio_por_día= 700000
+            Precio_alquiler = Precio_por_día * Numero_dias_alquiler
+            print ("El precio total del alquiler es:", Precio_alquiler)
+        else: 
+            if Marca_del_vehiculo == "TWINGO":
+                Precio_por_día= 100000
+                Precio_alquiler = Precio_por_día * Numero_dias_alquiler
+                print ("El precio total del alquiler es:", Precio_alquiler)
+            else:
+                if Marca_del_vehiculo == "CHEVROLET":
+                    Precio_por_día= 150000
+                    Precio_alquiler = Precio_por_día * Numero_dias_alquiler
+                    print ("El precio total del alquiler es:", Precio_alquiler)
+                else: print("Marca no registrada en el sistema.")
+
+#DESCUENTO
+if Numero_dias_alquiler <3:
+    if Numero_dias_alquiler <=5:
+        descuento = Precio_alquiler * 10/100
+elif Numero_dias_alquiler <10:
+    descuento = Precio_alquiler * 15/100
+elif Numero_dias_alquiler > 10:
+    descuento = Precio_alquiler * 0.20
+print(f"el descuento es de: $", descuento)
+
+#Seguro
+if Seguro == "SI":
+    Valor_total= Precio_alquiler - descuento
+    valor_seguro= Valor_total * 5/100
+else: print ("no adquirio seguro todo riesgo")
+print (f"el valor del seguro es", valor_seguro)
+
+Total_pagar= Precio_alquiler - descuento + valor_seguro
+
+print (f"El valor total del alquiler es de: $", Total_pagar)
